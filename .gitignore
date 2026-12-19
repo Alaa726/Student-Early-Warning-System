@@ -25,4 +25,4 @@ Thumbs.db
 *.pkl
 *.joblib
 # Dataset
-data/
+/data/

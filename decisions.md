@@ -1,0 +1,123 @@
+# Project Decisions Log
+
+## 1. Classification Problem
+- Type: Binary Classification.
+- Positive class: Dropout (1).
+- Negative class: Enrolled + Graduate (0).
+- All 4,424 records will be retained.
+- Rationale: Retaining Enrolled students better reflects the intended student population.
+
+## 2. Target Definition Limitation
+- Enrolled students have not completed their academic outcomes.
+- Some may eventually drop out.
+- This may introduce label noise into the negative class.
+- This limitation will be discussed in the final report.
+
+## 3. Prediction Timing
+- Primary model: After the first semester.
+- Comparison model: At enrollment.
+- Primary model features: Enrollment information + first-semester information.
+- Enrollment model features: Enrollment information only.
+- All second-semester features will be excluded.
+
+## 4. Sensitivity Analysis
+- Primary definition: Dropout vs. (Enrolled + Graduate).
+- Alternative definition: Dropout vs. Graduate only.
+- Model performance will be compared under both definitions.
+- The alternative definition excludes Enrolled records.
+
+## 5. Data Leakage Prevention
+- Features must be available at the prediction time.
+- Second-semester information will not be used.
+- Enrollment-time socioeconomic and macroeconomic features are included based on the original dataset documentation.
+- Features from later semesters are excluded to prevent data leakage.
+- Target is never used as an input feature.
+
+## 6. Evaluation
+- Accuracy will not be used as the only evaluation metric.
+- Precision, Recall, F1-score, ROC-AUC, and PR-AUC will be considered.
+- The baseline will be calculated from the actual target distribution.
+- Stratified splitting will be used to preserve class proportions.
+
+## 7. Dataset
+- Source: UCI Machine Learning Repository.
+- Dataset: Predict Students' Dropout and Academic Success.
+- Original records: 4,424.
+- Original features: 36.
+- Original target: 3 classes.
+- Dataset license: CC BY 4.0.
+- Missing values: None detected.
+- Duplicate rows: None detected.
+
+## 8. Feature Availability and Selection
+
+### 8.1 Enrollment-Time Features
+
+The following 18 features are considered available at enrollment:
+
+- Marital status
+- Application mode
+- Application order
+- Course
+- Daytime/evening attendance
+- Previous qualification
+- Previous qualification (grade)
+- Nacionality
+- Mother's qualification
+- Father's qualification
+- Mother's occupation
+- Father's occupation
+- Admission grade
+- Displaced
+- Educational special needs
+- Gender
+- Age at enrollment
+- International
+
+### 8.2 Additional Enrollment-Time Features
+
+The following 6 socioeconomic and macroeconomic features are considered available at enrollment according to the original dataset documentation:
+
+- Debtor
+- Tuition fees up to date
+- Scholarship holder
+- Unemployment rate
+- Inflation rate
+- GDP
+
+These features are included in both models.
+
+### 8.3 First-Semester Features
+
+The following 6 features are used only in the primary model, which predicts after the end of the first semester:
+
+- Curricular units 1st sem (credited)
+- Curricular units 1st sem (enrolled)
+- Curricular units 1st sem (evaluations)
+- Curricular units 1st sem (approved)
+- Curricular units 1st sem (grade)
+- Curricular units 1st sem (without evaluations)
+
+### 8.4 Second-Semester Features
+
+All 6 second-semester features are excluded from both models because they are unavailable at the intended prediction times:
+
+- Curricular units 2nd sem (credited)
+- Curricular units 2nd sem (enrolled)
+- Curricular units 2nd sem (evaluations)
+- Curricular units 2nd sem (approved)
+- Curricular units 2nd sem (grade)
+- Curricular units 2nd sem (without evaluations)
+
+### 8.5 Feature Selection Summary
+
+- Enrollment model: 24 enrollment-time features.
+- Primary model: 24 enrollment-time features + 6 first-semester features (30 features total).
+- All 6 second-semester features are excluded from both models.
+- Target is used only as the prediction label, never as an input feature.
+
+## 9. Outlier Analysis
+- Potential outliers were investigated using the Interquartile Range (IQR) method.
+- Potential outliers were identified in numerical features.
+- No records will be removed solely because they were flagged as potential outliers.
+- Values will be retained unless they are confirmed to be invalid or erroneous.
