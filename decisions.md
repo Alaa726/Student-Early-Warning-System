@@ -200,3 +200,39 @@ pipeline to prevent data leakage.
 Therefore, the selected-features approach will be retained
 for further KNN experiments, while recognizing that other
 feature counts may produce different results.
+
+## 13. KNN Overfitting and Underfitting Analysis
+
+- Model: K-Nearest Neighbors (KNN).
+- Distance metric: Euclidean.
+- Features: 50 selected features using SelectKBest (f_classif).
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random state: 42.
+- Evaluation metric: F1-score.
+- Tested k values: 1, 3, 5, 7, 11, 15, 21, 31.
+
+### Results
+
+| K | Training F1 | Validation F1 | Gap |
+|---:|---:|---:|---:|
+| 1 | 1.0000 | 0.6292 | 0.3708 |
+| 3 | 0.8032 | 0.6570 | 0.1462 |
+| 5 | 0.7540 | 0.6634 | 0.0906 |
+| 7 | 0.7217 | 0.6660 | 0.0557 |
+| 11 | 0.6914 | 0.6518 | 0.0397 |
+| 15 | 0.6740 | 0.6467 | 0.0272 |
+| 21 | 0.6584 | 0.6399 | 0.0185 |
+| 31 | 0.6370 | 0.6253 | 0.0117 |
+
+### Analysis
+
+- K=1 showed strong overfitting, with perfect training F1 but considerably lower validation F1.
+- Increasing K reduced the gap between training and validation performance.
+- K=7 achieved the highest mean validation F1-score (0.6660).
+- Larger K values, particularly 21 and 31, showed signs of underfitting as both training and validation F1 decreased.
+
+### Conclusion
+
+K=7 achieved the best validation F1-score among the tested values and provided a better balance between training and validation performance.
+
+However, the final KNN hyperparameter will be determined during the dedicated hyperparameter tuning stage.
