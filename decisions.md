@@ -236,3 +236,45 @@ feature counts may produce different results.
 K=7 achieved the best validation F1-score among the tested values and provided a better balance between training and validation performance.
 
 However, the final KNN hyperparameter will be determined during the dedicated hyperparameter tuning stage.
+
+## Hyperparameter Tuning
+
+### Objective
+Hyperparameter tuning was performed to identify the best configurations for Logistic Regression, KNN, and SVM.
+
+### Experimental Setup
+- Cross-validation: Stratified 5-Fold.
+- Random state: 42.
+- Scoring metric: F1-score.
+- Search method: GridSearchCV.
+- Tuning was performed using the training set only.
+- Preprocessing was included inside each pipeline to prevent data leakage.
+
+### Search Spaces
+
+**1. Logistic Regression**
+- Alpha: [0.01, 0.1, 1, 10, 100]
+
+**2. KNN**
+- Number of neighbors: [3, 5, 7, 11, 15]
+- Weights: [uniform, distance]
+- Distance parameter (p): [1, 2]
+- Feature selection: SelectKBest with 50 features.
+
+**3. SVM**
+- Kernel: [linear, rbf]
+- C: [0.1, 1, 10]
+- Gamma for RBF: [scale, auto]
+
+### Results
+
+| Model | Best Parameters | Best CV F1-score |
+|---|---|---:|
+| Logistic Regression | alpha=1 | 0.7623 |
+| KNN | n_neighbors=7, p=1, weights=distance | 0.6764 |
+| SVM | C=1, kernel=linear | 0.7539 |
+
+### Conclusion
+Logistic Regression achieved the highest cross-validation F1-score (0.7623), followed by SVM (0.7539) and KNN (0.6764).
+
+These results represent cross-validation performance on the training data. Final model selection and evaluation must be completed using the agreed evaluation procedure and the held-out test set.
