@@ -166,3 +166,37 @@ in numerical feature scales.
 
 Therefore, StandardScaler will be retained for the scaled
 KNN experiments and subsequent model evaluation.
+
+## 12. All Features vs. Selected Features Experiment
+
+- Model: K-Nearest Neighbors (KNN).
+- k = 5.
+- Distance metric: Euclidean.
+- Feature selection method: SelectKBest with f_classif.
+- Number of selected features: 50.
+- Original number of features after preprocessing: 237.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random state: 42.
+- Dataset: Primary dataset (30 original input features before One-Hot Encoding).
+
+### Results
+
+| Metric | All Features (237) | Selected Features (50) |
+|---|---:|---:|
+| Accuracy | 0.8053 | 0.8169 |
+| Precision | 0.8003 | 0.8099 |
+| Recall | 0.5250 | 0.5629 |
+| F1-score | 0.6338 | 0.6634 |
+
+### Conclusion
+
+Using the 50 selected features improved the mean performance
+across all four evaluation metrics compared with using all
+237 features.
+
+Feature selection was performed inside the cross-validation
+pipeline to prevent data leakage.
+
+Therefore, the selected-features approach will be retained
+for further KNN experiments, while recognizing that other
+feature counts may produce different results.
