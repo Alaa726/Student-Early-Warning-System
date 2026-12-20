@@ -52,11 +52,19 @@ NUMERICAL_FIRST_SEMESTER_FEATURES = [
 ]
 
 
-def create_preprocessor(numerical_features):
-    numerical_pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler())
-    ])
+def create_preprocessor(numerical_features, scale=True):
+
+    numerical_steps = [
+        ("imputer", SimpleImputer(strategy="median"))
+    ]
+
+    # Apply StandardScaler only when scale=True
+    if scale:
+        numerical_steps.append(
+            ("scaler", StandardScaler())
+        )
+
+    numerical_pipeline = Pipeline(numerical_steps)
 
     categorical_pipeline = Pipeline([
         ("imputer", SimpleImputer(strategy="most_frequent")),
@@ -74,7 +82,7 @@ def create_preprocessor(numerical_features):
     return preprocessor
 
 
-def preprocess_data():
+def preprocess_data(scale=True):
 
     (
         X_enrollment_train,
@@ -87,7 +95,8 @@ def preprocess_data():
 
     # Create separate preprocessors for the two datasets
     enrollment_preprocessor = create_preprocessor(
-        NUMERICAL_ENROLLMENT_FEATURES
+        NUMERICAL_ENROLLMENT_FEATURES,
+        scale=scale
     )
 
     primary_numerical_features = (
@@ -96,7 +105,8 @@ def preprocess_data():
     )
 
     primary_preprocessor = create_preprocessor(
-        primary_numerical_features
+        primary_numerical_features,
+        scale=scale
     )
 
     # Fit on training data only, then transform testing data

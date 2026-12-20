@@ -135,3 +135,34 @@ All 6 second-semester features are excluded from both models because they are un
 Conclusion:
 The scratch implementation produced exactly the same predictions
 as the Scikit-learn implementation on the fixed test set.
+
+
+## 11. Raw vs. Scaled Features Experiment
+
+- Model: K-Nearest Neighbors (KNN).
+- k = 5.
+- Distance metric: Euclidean.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random state: 42.
+- Dataset: Primary dataset (30 features).
+
+### Results
+
+| Metric | Scaled | Raw |
+|---|---:|---:|
+| Accuracy | 0.8053 | 0.7816 |
+| Precision | 0.8003 | 0.7305 |
+| Recall | 0.5250 | 0.5075 |
+| F1-score | 0.6338 | 0.5987 |
+
+### Conclusion
+
+StandardScaler achieved better mean performance across all
+four evaluation metrics compared with using raw numerical features.
+
+Scaling improved KNN performance because KNN relies on
+distance calculations, which can be affected by differences
+in numerical feature scales.
+
+Therefore, StandardScaler will be retained for the scaled
+KNN experiments and subsequent model evaluation.
