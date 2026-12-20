@@ -121,3 +121,17 @@ All 6 second-semester features are excluded from both models because they are un
 - Potential outliers were identified in numerical features.
 - No records will be removed solely because they were flagged as potential outliers.
 - Values will be retained unless they are confirmed to be invalid or erroneous.
+
+## 10. KNN From Scratch Verification
+
+- KNN was implemented from scratch using NumPy.
+- Euclidean distance was used to calculate distances.
+- The number of neighbors was set to k=5.
+- The implementation was compared against Scikit-learn KNeighborsClassifier.
+- Both implementations achieved an accuracy of 81.13%.
+- All test predictions were identical.
+- Number of different predictions: 0.
+
+Conclusion:
+The scratch implementation produced exactly the same predictions
+as the Scikit-learn implementation on the fixed test set.
