@@ -350,3 +350,36 @@ The unrestricted Decision Tree achieved perfect training performance but substan
 ### Conclusion
 
 Random Forest outperformed the baseline Decision Tree in most evaluation metrics and reduced the training-validation performance gap. However, overfitting remains present, and recall decreased slightly. Further hyperparameter tuning and threshold analysis will be conducted to improve generalization and dropout detection.
+## 16. Naive Bayes Baseline Experiment
+
+### Experimental Setup
+
+- Model: GaussianNB
+- Variance smoothing: 1e-9
+- Dataset: Primary dataset (30 original features).
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random state (CV): 42
+- Scaling: Applied.
+- Preprocessing: Included inside the pipeline.
+- Held-out test set: Not used.
+
+### Results
+
+| Metric | Mean | Standard Deviation |
+|---|---:|---:|
+| Accuracy | 0.3405 | 0.0038 |
+| Precision | 0.3246 | 0.0018 |
+| Recall | 0.9745 | 0.0101 |
+| F1-score | 0.4870 | 0.0032 |
+| ROC-AUC | 0.5081 | 0.0043 |
+| Average Precision | 0.3249 | 0.0016 |
+
+### Model Performance Analysis
+
+- Mean Training F1-score: 0.4978
+- Mean Validation F1-score: 0.4870
+- Performance Gap: 0.0108
+
+### Conclusion
+
+Gaussian Naive Bayes achieved high recall but very low precision and accuracy, suggesting excessive positive predictions. Its ROC-AUC was close to random discrimination. The low training and validation F1-scores suggest possible underfitting or model mismatch. Violations of the Gaussian distribution and conditional independence assumptions may contribute to these results. Further investigation and variance smoothing optimization will be conducted. This unsuccessful baseline experiment is retained for comparison and reproducibility.
