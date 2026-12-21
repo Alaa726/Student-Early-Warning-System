@@ -383,3 +383,40 @@ Random Forest outperformed the baseline Decision Tree in most evaluation metrics
 ### Conclusion
 
 Gaussian Naive Bayes achieved high recall but very low precision and accuracy, suggesting excessive positive predictions. Its ROC-AUC was close to random discrimination. The low training and validation F1-scores suggest possible underfitting or model mismatch. Violations of the Gaussian distribution and conditional independence assumptions may contribute to these results. Further investigation and variance smoothing optimization will be conducted. This unsuccessful baseline experiment is retained for comparison and reproducibility.
+
+## 17. Decision Tree Underfitting and Overfitting Experiment
+
+### Objective
+
+Investigate the effect of maximum tree depth on model complexity, underfitting, overfitting, and generalization performance.
+
+### Experimental Setup
+
+- Model: DecisionTreeClassifier
+- Criterion: Gini
+- Maximum depth values: 1, 2, 3, 4, 5, 7, 10, 15, 20, and None.
+- Random state: 42
+- Dataset: Primary dataset.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Evaluation metric: F1-score.
+- Scaling: Not applied.
+- Preprocessing: Included inside the pipeline.
+- Held-out test set: Not used.
+
+### Results
+
+- Best maximum depth: 2
+- Best validation F1-score: 0.7244
+- Unrestricted tree training F1-score: 1.0000
+- Unrestricted tree validation F1-score: 0.6615
+- Unrestricted tree performance gap: 0.3385
+- Validation F1 improvement: 6.29 percentage points.
+
+### Generated Outputs
+
+- results/tree_depth_results.csv
+- results/tree_depth_experiment.png
+
+### Conclusion
+
+The experiment demonstrated that increasing tree depth improves training performance but may reduce validation performance. A depth of 1 showed relative underfitting, while deeper trees demonstrated clear overfitting. A maximum depth of 2 achieved the highest validation F1-score among the tested configurations. Restricting tree complexity improved generalization compared with the unrestricted baseline. Final performance will be assessed after model selection and hyperparameter tuning.
