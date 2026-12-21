@@ -466,3 +466,83 @@ Both class weighting configurations will be considered during hyperparameter tun
 ### Generated Output
 
 - results/class_imbalance_results.csv
+
+## 19. Hyperparameter Tuning of Additional Models
+
+### Objective
+
+Optimize Decision Tree, Random Forest, and Gaussian Naive Bayes to improve validation performance and reduce overfitting.
+
+### Experimental Setup
+
+- Optimization method: GridSearchCV.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Selection metric: F1-score.
+- Random state: 42.
+- Dataset: Primary dataset.
+- Preprocessing: Included inside the pipeline.
+- Total parameter configurations: 102.
+- Total cross-validation fits: 510.
+- Held-out test set: Not used.
+
+### Best Hyperparameters
+
+#### Decision Tree
+
+- max_depth: 2
+- min_samples_split: 2
+- min_samples_leaf: 1
+- class_weight: None
+
+#### Random Forest
+
+- n_estimators: 200
+- max_depth: 15
+- min_samples_leaf: 5
+- class_weight: balanced
+
+#### Gaussian Naive Bayes
+
+- var_smoothing: 0.1
+
+### Optimized Model Results
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision |
+|---|---:|---:|---:|---:|---:|---:|
+| Decision Tree | 0.8214 | 0.7197 | 0.7300 | 0.7244 | 0.8125 | 0.6686 |
+| Random Forest | 0.8387 | 0.7462 | 0.7564 | 0.7509 | 0.8908 | 0.8398 |
+| Naive Bayes | 0.8042 | 0.7273 | 0.6289 | 0.6738 | 0.8494 | 0.7594 |
+
+### Before and After Optimization
+
+| Model | Baseline F1 | Optimized F1 | Improvement |
+|---|---:|---:|---:|
+| Decision Tree | 0.6615 | 0.7244 | 0.0629 |
+| Random Forest | 0.7336 | 0.7509 | 0.0173 |
+| Naive Bayes | 0.4870 | 0.6738 | 0.1868 |
+
+### Overfitting Analysis
+
+| Model | Training F1 | Validation F1 | Performance Gap |
+|---|---:|---:|---:|
+| Decision Tree | 0.7256 | 0.7244 | 0.0013 |
+| Random Forest | 0.8287 | 0.7509 | 0.0779 |
+| Naive Bayes | 0.6817 | 0.6738 | 0.0079 |
+
+### Conclusion
+
+Hyperparameter tuning improved the validation F1-score of all three models compared with their original baselines. Decision Tree and Random Forest showed substantial reductions in their training-validation performance gaps.
+
+Random Forest achieved the highest validation F1-score among the three optimized models. Naive Bayes achieved the largest improvement over its baseline after variance smoothing optimization.
+
+The optimized Random Forest also improved dropout recall, which is particularly important for early academic intervention.
+
+These results represent model-selection cross-validation performance rather than independent final test performance. Final model selection will consider all project classifiers, decision thresholds, and the relative costs of prediction errors.
+
+### Generated Outputs
+
+- results/decision_tree_grid_search.csv
+- results/random_forest_grid_search.csv
+- results/naive_bayes_grid_search.csv
+- results/additional_models_tuning_results.csv
+- results/additional_models_best_params.json
