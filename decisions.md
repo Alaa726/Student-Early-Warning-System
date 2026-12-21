@@ -313,3 +313,40 @@ These results represent cross-validation performance on the training data. Final
 ### Conclusion
 
 The unrestricted Decision Tree achieved perfect training performance but substantially lower validation performance, indicating strong overfitting. Hyperparameter tuning will be performed to control model complexity and improve generalization. These results will serve as a reference for subsequent experiments.
+
+:::writing{variant="document" id="63921"}
+## 15. Random Forest Baseline Experiment
+
+### Experimental Setup
+
+- Model: RandomForestClassifier
+- Number of trees: 100
+- Criterion: Gini
+- Maximum depth: None
+- Random state: 42
+- Dataset: Primary dataset (30 original features).
+- Validation: Stratified 5-Fold Cross-Validation.
+- Scaling: Not applied.
+- Preprocessing: Included inside the pipeline.
+- Held-out test set: Not used.
+
+### Results
+
+| Metric | Mean | Standard Deviation |
+|---|---:|---:|
+| Accuracy | 0.8469 | 0.0079 |
+| Precision | 0.8329 | 0.0293 |
+| Recall | 0.6561 | 0.0152 |
+| F1-score | 0.7336 | 0.0116 |
+| ROC-AUC | 0.8939 | 0.0080 |
+| Average Precision | 0.8400 | 0.0099 |
+
+### Overfitting Analysis
+
+- Mean Training F1-score: 1.0000
+- Mean Validation F1-score: 0.7336
+- Performance Gap: 0.2664
+
+### Conclusion
+
+Random Forest outperformed the baseline Decision Tree in most evaluation metrics and reduced the training-validation performance gap. However, overfitting remains present, and recall decreased slightly. Further hyperparameter tuning and threshold analysis will be conducted to improve generalization and dropout detection.
