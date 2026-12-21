@@ -278,3 +278,38 @@ Hyperparameter tuning was performed to identify the best configurations for Logi
 Logistic Regression achieved the highest cross-validation F1-score (0.7623), followed by SVM (0.7539) and KNN (0.6764).
 
 These results represent cross-validation performance on the training data. Final model selection and evaluation must be completed using the agreed evaluation procedure and the held-out test set.
+
+## 14. Decision Tree Baseline Experiment
+
+### Experimental Setup
+
+- Model: DecisionTreeClassifier
+- Criterion: Gini
+- Maximum depth: None
+- Random state: 42
+- Dataset: Primary dataset (30 original features).
+- Validation: Stratified 5-Fold Cross-Validation.
+- Scaling: Not applied.
+- Preprocessing: Included inside the pipeline.
+- Held-out test set: Not used in this experiment.
+
+### Results
+
+| Metric | Mean | Standard Deviation |
+|---|---:|---:|
+| Accuracy | 0.7830 | 0.0132 |
+| Precision | 0.6625 | 0.0189 |
+| Recall | 0.6614 | 0.0382 |
+| F1-score | 0.6615 | 0.0256 |
+| ROC-AUC | 0.7510 | 0.0189 |
+| Average Precision | 0.5473 | 0.0226 |
+
+### Overfitting Analysis
+
+- Mean Training F1-score: 1.0000
+- Mean Validation F1-score: 0.6615
+- Performance Gap: 0.3385
+
+### Conclusion
+
+The unrestricted Decision Tree achieved perfect training performance but substantially lower validation performance, indicating strong overfitting. Hyperparameter tuning will be performed to control model complexity and improve generalization. These results will serve as a reference for subsequent experiments.
