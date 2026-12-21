@@ -314,7 +314,7 @@ These results represent cross-validation performance on the training data. Final
 
 The unrestricted Decision Tree achieved perfect training performance but substantially lower validation performance, indicating strong overfitting. Hyperparameter tuning will be performed to control model complexity and improve generalization. These results will serve as a reference for subsequent experiments.
 
-:::writing{variant="document" id="63921"}
+writing{variant="document" id="63921"}
 ## 15. Random Forest Baseline Experiment
 
 ### Experimental Setup
@@ -420,3 +420,49 @@ Investigate the effect of maximum tree depth on model complexity, underfitting, 
 ### Conclusion
 
 The experiment demonstrated that increasing tree depth improves training performance but may reduce validation performance. A depth of 1 showed relative underfitting, while deeper trees demonstrated clear overfitting. A maximum depth of 2 achieved the highest validation F1-score among the tested configurations. Restricting tree complexity improved generalization compared with the unrestricted baseline. Final performance will be assessed after model selection and hyperparameter tuning.
+
+writing{variant="document" id="58319"}
+## 18. Class Imbalance Experiment
+
+### Objective
+
+Investigate the effect of class weighting on dropout prediction performance, particularly recall, precision, and F1-score.
+
+### Training Class Distribution
+
+- Non-Dropout (Class 0): 67.87%
+- Dropout (Class 1): 32.13%
+
+### Experimental Setup
+
+- Models: Decision Tree and Random Forest.
+- Decision Tree maximum depth: 2.
+- Random Forest number of trees: 100.
+- Class weight configurations: None and balanced.
+- Random state: 42.
+- Dataset: Primary dataset.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Scaling: Not applied.
+- Preprocessing: Included inside the pipeline.
+- Held-out test set: Not used.
+
+### Results
+
+| Model | Class Weight | Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Decision Tree | None | 0.8214 | 0.7197 | 0.7300 | 0.7244 | 0.8125 | 0.6686 |
+| Decision Tree | Balanced | 0.7909 | 0.6410 | 0.7995 | 0.7109 | 0.8201 | 0.6466 |
+| Random Forest | None | 0.8469 | 0.8329 | 0.6561 | 0.7336 | 0.8939 | 0.8400 |
+| Random Forest | Balanced | 0.8452 | 0.8352 | 0.6464 | 0.7284 | 0.8925 | 0.8369 |
+
+### Conclusion
+
+Class weighting improved Decision Tree recall by 6.95 percentage points but reduced precision and F1-score. For Random Forest, class weighting slightly reduced recall and F1-score.
+
+The results demonstrate that class imbalance handling does not necessarily improve every model. Higher recall may be desirable in an early warning system because missed dropout cases can delay academic intervention. However, excessive false positives may increase the workload of academic advisors.
+
+Both class weighting configurations will be considered during hyperparameter tuning. The final decision will consider validation performance, threshold analysis, and the relative costs of false negatives and false positives.
+
+### Generated Output
+
+- results/class_imbalance_results.csv
