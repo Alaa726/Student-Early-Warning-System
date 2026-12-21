@@ -63,14 +63,14 @@ def main():
     logistic_pipeline = Pipeline([
         ("preprocessor", preprocessor),
         ("model", LogisticRegression(
-            alpha=1.0,
+            C=1.0,
             max_iter=3000,
             random_state=42
         ))
     ])
 
     logistic_grid = {
-        "model__alpha": [0.01, 0.1, 1, 10, 100]
+        "model__C": [0.01, 0.1, 1, 10, 100]
     }
 
     best_logistic = tune_model(

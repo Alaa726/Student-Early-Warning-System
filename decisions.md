@@ -648,3 +648,17 @@ The perturbation levels are experimental assumptions rather than measured real-w
 - results/robustness_fold_results.csv
 - results/robustness_results.csv
 - results/robustness_analysis.png
+
+## 22. Hyperparameter Tuning Reproducibility Check
+
+The Logistic Regression hyperparameter was corrected from `alpha` to `C` to ensure compatibility with scikit-learn 1.6.1.
+
+The hyperparameter tuning experiment was successfully reproduced using the same training dataset, cross-validation strategy, and random seed.
+
+| Model | Best Parameters | Validation F1-score |
+|---|---|---:|
+| Logistic Regression | C=1 | 0.7623 |
+| KNN | n_neighbors=7, p=1, weights=distance | 0.6764 |
+| SVM | C=1, kernel=linear | 0.7539 |
+
+The reproduced F1-scores matched the previously documented results.
