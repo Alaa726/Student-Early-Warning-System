@@ -598,3 +598,53 @@ These results are based on pooled out-of-fold predictions from the training data
 - results/threshold_analysis_results.csv
 - results/threshold_selection.json
 - results/threshold_analysis.png
+
+## 21. Robustness Testing
+
+### Objective
+
+Evaluate the robustness of the optimized Random Forest model under imperfect input conditions, including missing values, numerical noise, and distribution shifts.
+
+### Experimental Setup
+
+- Model: Optimized Random Forest.
+- Decision threshold: 0.50.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random seed: 42 + fold number.
+- Training data: Original unmodified data.
+- Evaluation data: Modified copies of validation folds.
+- Held-out test set: Not used.
+
+### Evaluation Scenarios
+
+- Clean Data: Original validation data used as a reference.
+- Missing Values: Approximately 10% of input values randomly replaced with missing values.
+- Numerical Noise: Gaussian noise with a standard deviation equal to 10% of the training feature standard deviation.
+- Distribution Shift: Numerical features shifted by 0.5 times their training standard deviation.
+
+### Results
+
+| Scenario | Accuracy | Precision | Recall | F1-score | ROC-AUC | Average Precision | F1 Drop |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Clean Data | 0.8387 | 0.7462 | 0.7564 | 0.7509 | 0.8908 | 0.8398 | 0.0000 |
+| Missing Values | 0.8341 | 0.7571 | 0.7142 | 0.7345 | 0.8827 | 0.8220 | 0.0163 |
+| Numerical Noise | 0.8336 | 0.7368 | 0.7520 | 0.7439 | 0.8882 | 0.8359 | 0.0069 |
+| Distribution Shift | 0.8327 | 0.7977 | 0.6429 | 0.7116 | 0.8729 | 0.8108 | 0.0392 |
+
+### Conclusion
+
+The optimized Random Forest demonstrated relatively stable performance under the simulated missing-value and numerical-noise scenarios.
+
+Numerical noise produced the smallest reduction in F1-score, while distribution shift produced the largest reduction.
+
+Distribution shift reduced recall from 0.7564 to 0.6429, indicating an increased risk of missing students who may require academic intervention.
+
+These findings highlight the importance of monitoring changes in student populations and input data distributions before deploying the system in a real academic environment.
+
+The perturbation levels are experimental assumptions rather than measured real-world conditions. Some numerical perturbations may generate unrealistic feature values. Therefore, these results demonstrate robustness only under the simulated scenarios and do not guarantee generalization to other institutions.
+
+### Generated Outputs
+
+- results/robustness_fold_results.csv
+- results/robustness_results.csv
+- results/robustness_analysis.png
