@@ -546,3 +546,55 @@ These results represent model-selection cross-validation performance rather than
 - results/naive_bayes_grid_search.csv
 - results/additional_models_tuning_results.csv
 - results/additional_models_best_params.json
+
+## 20. Decision Threshold Analysis
+
+### Objective
+
+Investigate the effect of different decision thresholds on dropout detection performance and the relative costs of classification errors.
+
+### Experimental Setup
+
+- Model: Optimized Random Forest.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Prediction method: Out-of-fold probability estimates.
+- Threshold range: 0.10 to 0.90.
+- Threshold step: 0.05.
+- False Negative Cost: 2.
+- False Positive Cost: 1.
+- Held-out test set: Not used.
+
+The assumed error cost function is:
+
+Total Cost = 2 × FN + FP
+
+### Results at the Selected Threshold
+
+| Metric | Value |
+|---|---:|
+| Threshold | 0.50 |
+| Accuracy | 0.8387 |
+| Precision | 0.7452 |
+| Recall | 0.7564 |
+| F1-score | 0.7508 |
+| True Negatives | 2108 |
+| False Positives | 294 |
+| False Negatives | 277 |
+| True Positives | 860 |
+| Total Cost | 848 |
+
+### Conclusion
+
+Lower decision thresholds increased recall but reduced precision, while higher thresholds increased precision at the expense of recall.
+
+Under the assumed error cost ratio of 2:1, the minimum-cost threshold was 0.50. Therefore, the default threshold was provisionally retained for the optimized Random Forest model.
+
+The cost ratio represents an experimental assumption rather than a measured institutional cost. The selected threshold must be confirmed during final model selection.
+
+These results are based on pooled out-of-fold predictions from the training dataset and do not represent independent test performance. The predicted probability estimates are not necessarily calibrated.
+
+### Generated Outputs
+
+- results/threshold_analysis_results.csv
+- results/threshold_selection.json
+- results/threshold_analysis.png
