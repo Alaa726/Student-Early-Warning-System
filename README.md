@@ -277,3 +277,34 @@ The prediction tests used hypothetical student profiles.
 ## 14. Intended Use
 
 This project is an academic machine learning prototype. Predictions should support constructive student interventions and must not be used to penalize students or make automatic exclusion decisions.
+## Individual Contributions
+
+### Kinda Abu Jaish
+
+- Implementation and evaluation of Decision Tree, Random Forest, and Naive Bayes.
+- Hyperparameter optimization using GridSearchCV.
+- Decision Tree overfitting and underfitting analysis.
+- Class imbalance analysis using class weighting.
+- Decision threshold optimization and classification error cost analysis.
+- Robustness testing under missing values, noise, and distribution shifts.
+- Final Logistic Regression model evaluation and error analysis.
+- Correction of the evaluation protocol and documentation of test-set limitations.
+- Streamlit application development and functional testing.
+- Project documentation, dependency management, and GitHub integration.
+
+### Alaa Zitawe
+
+- Project initialization and repository organization.
+- Dataset loading, exploration, and preprocessing.
+- Binary target definition and dataset preparation.
+- Implementation of KNN, Logistic Regression, and SVM.
+- Implementation of KNN from scratch and verification against Scikit-learn.
+- Raw versus scaled feature experiments.
+- Feature selection experiments.
+- KNN overfitting and underfitting analysis.
+- Hyperparameter optimization of KNN, Logistic Regression, and SVM.
+- Dataset documentation and data dictionary preparation.
+
+## AI Assistance Disclosure
+
+ChatGPT was used as a supporting tool for technical clarification, code development, debugging, and documentation improvements. The students actively participated in implementing the system, conducting experiments, evaluating results, and testing the application. The students take full responsibility for the submitted work and its reproducibility.
