@@ -887,3 +887,27 @@ Verify that the Streamlit application correctly integrates the trained Logistic 
 The completed tests confirm that the application successfully integrates the trained model, validates the tested input conditions, and provides recommendations based on the selected decision threshold of 0.35.
 
 The prediction tests used hypothetical student profiles. Risk scores are uncalibrated model estimates and require human review.
+## Evaluation Protocol Correction
+
+During the final project review, six experimental scripts were identified as directly evaluating models on the held-out test partition:
+
+- `baseline.py`
+- `knn_comparison.py`
+- `knn_from_scratch.py`
+- `logistic_regression.py`
+- `scaling_experiment.py`
+- `svm.py`
+
+These scripts were updated to use five-fold stratified cross-validation exclusively on the training partition, with a fixed random seed of 42.
+
+Preprocessing is fitted independently within each training fold where applicable to prevent preprocessing leakage into validation folds.
+
+The original model configurations and dataset split were preserved.
+
+The corrected scripts were executed successfully. The custom KNN implementation achieved 100% prediction agreement with Scikit-learn across the five validation folds.
+
+### Evaluation Limitation
+
+The held-out test partition had been accessed during earlier experiments. Although the corrected evaluation protocol prevents further test-set use in these experimental scripts, it cannot retroactively eliminate previous exposure.
+
+Therefore, the reported final test results should be interpreted with this limitation. Independent external validation is recommended before real-world deployment.

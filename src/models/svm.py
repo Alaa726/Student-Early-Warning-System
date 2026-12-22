@@ -1,52 +1,113 @@
 
 from sklearn.svm import SVC
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import (
+    StratifiedKFold,
+    cross_validate,
+    cross_val_predict
+)
 from sklearn.metrics import (
-    accuracy_score,
     precision_score,
     recall_score,
     f1_score,
+    make_scorer,
     confusion_matrix,
     classification_report
 )
 
-from src.data.preprocess_data import preprocess_data
-
+from src.data.split_data import split_data
+from src.data.preprocess_data import (
+    create_preprocessor,
+    NUMERICAL_ENROLLMENT_FEATURES,
+    NUMERICAL_FIRST_SEMESTER_FEATURES
+)
 
 def train_and_evaluate():
 
     (
-        X_train,
-        X_test,
+        _,
+        _,
         X_primary_train,
-        X_primary_test,
+        _,
         y_train,
-        y_test,
-        enrollment_preprocessor,
-        primary_preprocessor
-    ) = preprocess_data()
+        _
+    ) = split_data()
 
-    model = SVC(
-        kernel="rbf",
-        C=1.0,
-        gamma="scale"
+    numerical_features = (
+        NUMERICAL_ENROLLMENT_FEATURES
+        + NUMERICAL_FIRST_SEMESTER_FEATURES
     )
 
-    model.fit(X_primary_train, y_train)
+    pipeline = Pipeline([
+        ("preprocessor", create_preprocessor(
+            numerical_features,
+            scale=True
+        )),
+        ("model", SVC(
+            kernel="rbf",
+            C=1.0,
+            gamma="scale"
+        ))
+    ])
 
-    predictions = model.predict(X_primary_test)
+    cv = StratifiedKFold(
+        n_splits=5,
+        shuffle=True,
+        random_state=42
+    )
 
-    print("========== SVM RESULTS ==========")
-    print(f"Accuracy:  {accuracy_score(y_test, predictions):.4f}")
-    print(f"Precision: {precision_score(y_test, predictions, zero_division=0):.4f}")
-    print(f"Recall:    {recall_score(y_test, predictions, zero_division=0):.4f}")
-    print(f"F1-score:  {f1_score(y_test, predictions, zero_division=0):.4f}")
+    scoring = {
+        "accuracy": "accuracy",
+        "precision": make_scorer(
+            precision_score, zero_division=0
+        ),
+        "recall": make_scorer(
+            recall_score, zero_division=0
+        ),
+        "f1": make_scorer(
+            f1_score, zero_division=0
+        ),
+        "roc_auc": "roc_auc",
+        "average_precision": "average_precision"
+    }
 
-    print("\nConfusion Matrix:")
-    print(confusion_matrix(y_test, predictions))
+    results = cross_validate(
+        pipeline,
+        X_primary_train,
+        y_train,
+        cv=cv,
+        scoring=scoring,
+        error_score="raise"
+    )
 
-    print("\nClassification Report:")
-    print(classification_report(y_test, predictions, zero_division=0))
+    predictions = cross_val_predict(
+        pipeline,
+        X_primary_train,
+        y_train,
+        cv=cv
+    )
 
+    print("========= SVM CV RESULTS =========")
+
+    for metric in scoring:
+        scores = results[f"test_{metric}"]
+
+        print(
+            f"{metric.upper()}: "
+            f"{scores.mean():.4f} "
+            f"(+/- {scores.std():.4f})"
+        )
+
+    print("\nAggregated Validation Confusion Matrix:")
+    print(confusion_matrix(y_train, predictions))
+
+    print("\nValidation Classification Report:")
+    print(classification_report(
+        y_train,
+        predictions,
+        target_names=["Non-Dropout", "Dropout"],
+        zero_division=0
+    ))
 
 if __name__ == "__main__":
     train_and_evaluate()
