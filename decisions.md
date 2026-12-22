@@ -945,3 +945,40 @@ The final decision threshold was 0.35.
 
 Earlier exploratory scripts accessed the holdout test set. These scripts were subsequently revised to use cross-validation on training data. However, the previous test-set exposure remains a limitation, and independent external validation is recommended.
 
+
+## Final Quality Assurance and Automated Testing
+
+**Date:** December 22, 2026
+
+| Verification | Result | Status |
+|---|---|---|
+| Reproducibility Test | All reported final evaluation metrics reproduced | PASS |
+| Data Split Verification | No overlapping training and testing indices | PASS |
+| Feature Leakage Check | Target and second-semester features excluded | PASS |
+| Dependency Verification | No broken requirements reported | PASS |
+| Python Syntax Verification | Compilation completed successfully | PASS |
+| Application Functional Testing | All documented functional test cases passed | PASS |
+| KNN Automated Unit Testing | 10 out of 10 tests passed in 0.157 seconds | PASS |
+
+The automated KNN tests cover distance calculation, nearest-neighbor selection, majority voting, multiple predictions, changes in K, tie-breaking, and equivalence with Scikit-learn on controlled samples.
+
+These checks confirm reproducibility and correctness within the tested scope. The previously documented test-set independence limitation remains applicable.
+
+### Edge Case Testing
+
+**Testing Date:** December 22, 2026
+
+| Test Case | Risk Score | Classification | Status |
+|---|---:|---|---|
+| Zero enrolled units | 0.337 | Below Threshold | PASS |
+| Minimum grade (0), zero approved units | 0.817 | Elevated Risk | PASS |
+| Maximum grade (20), all units approved | 0.031 | Below Threshold | PASS |
+| Approved units exceeding enrolled units | N/A | Input rejected | PASS |
+
+The application successfully handled all tested boundary conditions and rejected inconsistent academic inputs.
+
+The zero-enrollment case produced a score close to the decision threshold, highlighting the importance of human review.
+
+These synthetic test cases verify application functionality and decision consistency, not predictive accuracy or probability calibration.
+
+**Final Quality Assurance Status: All documented checks passed within their tested scope.**
