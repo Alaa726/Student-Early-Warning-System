@@ -761,3 +761,59 @@ However, these experiments represent simulated conditions and do not guarantee e
 - results/logistic_robustness_fold_results.csv
 - results/logistic_robustness_results.csv
 - results/logistic_robustness_analysis.png
+
+## 25. Final Model Evaluation
+
+### Selected Model
+
+- Model: Logistic Regression.
+- Regularization parameter: C = 1.
+- Decision threshold: 0.35.
+- Random state: 42.
+- Input features: Enrollment and first-semester features.
+- Training samples: 3539.
+- Testing samples: 885.
+
+### Model Selection
+
+Logistic Regression was selected based on its cross-validation performance, threshold optimization results, and robustness under simulated data perturbations.
+
+The model configuration was fixed before the final evaluation. The complete preprocessing and classification pipeline was fitted using the training dataset.
+
+### Final Test Results
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.8588 |
+| Precision | 0.7695 |
+| Recall | 0.7993 |
+| F1-score | 0.7841 |
+| ROC-AUC | 0.9124 |
+| Average Precision | 0.8732 |
+| True Negatives | 533 |
+| False Positives | 68 |
+| False Negatives | 57 |
+| True Positives | 227 |
+| Total Error Cost | 182 |
+
+### Conclusion
+
+The selected model correctly identified 227 out of 284 actual dropout cases, achieving a recall of 79.93% and an F1-score of 78.41%.
+
+The ROC-AUC of 91.24% indicates strong discrimination between dropout and non-dropout cases on the evaluated dataset.
+
+The model missed 57 dropout cases and generated 68 false alerts. These errors highlight the importance of human oversight and further error analysis.
+
+The system is intended to support academic advisors rather than replace professional judgment.
+
+The results are specific to the evaluated dataset. Previous use of the test partition during earlier development stages must be verified before describing it as an untouched independent test set.
+
+### Generated Outputs
+
+- results/final_test_metrics.csv
+- results/final_test_metrics.json
+- results/final_test_predictions.csv
+- results/final_confusion_matrix.png
+- results/final_roc_curve.png
+- results/final_precision_recall_curve.png
+- artifacts/final_model.joblib

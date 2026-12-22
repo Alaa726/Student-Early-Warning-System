@@ -1,0 +1,18 @@
+{
+    "Model": "Logistic Regression",
+    "C": 1,
+    "Threshold": 0.35,
+    "Training Samples": 3539,
+    "Testing Samples": 885,
+    "Accuracy": 0.8587570621468926,
+    "Precision": 0.7694915254237288,
+    "Recall": 0.7992957746478874,
+    "F1": 0.7841105354058722,
+    "ROC-AUC": 0.9124405333833282,
+    "Average Precision": 0.8732478464961412,
+    "TN": 533,
+    "FP": 68,
+    "FN": 57,
+    "TP": 227,
+    "Total Cost": 182
+}
