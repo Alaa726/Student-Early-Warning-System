@@ -911,3 +911,25 @@ The corrected scripts were executed successfully. The custom KNN implementation 
 The held-out test partition had been accessed during earlier experiments. Although the corrected evaluation protocol prevents further test-set use in these experimental scripts, it cannot retroactively eliminate previous exposure.
 
 Therefore, the reported final test results should be interpreted with this limitation. Independent external validation is recommended before real-world deployment.
+## Final Model Comparison
+
+All six classifiers were compared using 5-fold stratified cross-validation and F1-score.
+
+| Model | CV F1-score |
+|---|---:|
+| Logistic Regression | 0.7623 |
+| SVM | 0.7539 |
+| Random Forest | 0.7509 |
+| Decision Tree | 0.7244 |
+| KNN | 0.6764 |
+| Naive Bayes | 0.6738 |
+| Baseline | 0.0000 |
+
+Logistic Regression achieved the highest mean validation F1-score and was selected as the final model.
+
+The final decision threshold was 0.35.
+
+## Evaluation Limitation
+
+Earlier exploratory scripts accessed the holdout test set. These scripts were subsequently revised to use cross-validation on training data. However, the previous test-set exposure remains a limitation, and independent external validation is recommended.
+
