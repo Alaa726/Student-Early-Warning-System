@@ -148,6 +148,158 @@ category_labels.update({
     }
 })
 
+# Human-readable categorical labels based on UCI metadata
+
+category_labels.update({
+
+    "Application mode": {
+        1: "General admission - Phase 1",
+        2: "Ordinance 612/93",
+        5: "Azores special admission",
+        7: "Other higher education qualification",
+        10: "Ordinance 854-B/99",
+        15: "International admission",
+        16: "Madeira special admission",
+        17: "General admission - Phase 2",
+        18: "General admission - Phase 3",
+        26: "Different study plan",
+        27: "Other institution",
+        39: "Admission for students over 23",
+        42: "Transfer",
+        43: "Change of course",
+        44: "Technology specialization diploma",
+        51: "Change of institution or course",
+        53: "Short-cycle diploma",
+        57: "International institution/course change"
+    },
+
+    "Course": {
+        33: "Biofuel Technology",
+        171: "Animation and Multimedia",
+        8014: "Social Service - Evening",
+        9003: "Agronomy",
+        9070: "Communication Design",
+        9085: "Veterinary Nursing",
+        9119: "Computer Engineering",
+        9130: "Equine Studies",
+        9147: "Management",
+        9238: "Social Service",
+        9254: "Tourism",
+        9500: "Nursing",
+        9556: "Oral Hygiene",
+        9670: "Advertising and Marketing",
+        9773: "Journalism and Communication",
+        9853: "Basic Education",
+        9991: "Management - Evening"
+    },
+
+    "Previous qualification": {
+        1: "Secondary Education",
+        2: "Bachelor's Degree",
+        3: "Higher Education Degree",
+        4: "Master's Degree",
+        5: "Doctorate",
+        6: "Higher Education Attendance",
+        9: "Incomplete Grade 12",
+        10: "Incomplete Grade 11",
+        12: "Other Grade 11 Education",
+        14: "Grade 10",
+        15: "Incomplete Grade 10",
+        19: "Basic Education - Third Cycle",
+        38: "Basic Education - Second Cycle",
+        39: "Technology Specialization",
+        40: "First-Cycle Degree",
+        42: "Higher Technical Education",
+        43: "Second-Cycle Master's"
+    },
+
+    "Nacionality": {
+        1: "Portuguese",
+        2: "German",
+        6: "Spanish",
+        11: "Italian",
+        13: "Dutch",
+        14: "English",
+        17: "Lithuanian",
+        21: "Angolan",
+        22: "Cape Verdean",
+        24: "Guinean",
+        25: "Mozambican",
+        26: "Santomean",
+        32: "Turkish",
+        41: "Brazilian",
+        62: "Romanian",
+        100: "Moldovan",
+        101: "Mexican",
+        103: "Ukrainian",
+        105: "Russian",
+        108: "Cuban",
+        109: "Colombian"
+    }
+
+})
+# Parent education labels
+
+parent_qualification_labels = {
+    1: "Secondary Education",
+    2: "Bachelor's Degree",
+    3: "Higher Education Degree",
+    4: "Master's Degree",
+    5: "Doctorate",
+    6: "Higher Education Attendance",
+    9: "Incomplete Grade 12",
+    10: "Incomplete Grade 11",
+    11: "Grade 7 (Old System)",
+    12: "Other Grade 11 Education",
+    13: "Complementary High School - Year 2",
+    14: "Grade 10",
+    18: "Commerce Education",
+    19: "Basic Education - Third Cycle",
+    20: "Complementary High School",
+    22: "Technical and Vocational Education",
+    25: "Incomplete Complementary High School",
+    26: "Grade 7",
+    27: "General High School - Second Cycle",
+    29: "Incomplete Grade 9",
+    30: "Grade 8",
+    31: "Administration and Commerce",
+    33: "Accounting and Administration",
+    34: "Unknown",
+    35: "Unable to Read or Write",
+    36: "Basic Literacy",
+    37: "Basic Education - First Cycle",
+    38: "Basic Education - Second Cycle",
+    39: "Technology Specialization",
+    40: "First-Cycle Degree",
+    41: "Specialized Higher Studies",
+    42: "Higher Technical Education",
+    43: "Second-Cycle Master's",
+    44: "Third-Cycle Doctorate"
+}
+
+category_labels.update({
+    "Mother's qualification": parent_qualification_labels,
+    "Father's qualification": parent_qualification_labels
+})
+
+# Load occupation labels from local JSON file
+
+import json
+from pathlib import Path
+
+occupation_path = (
+    Path(__file__).resolve().parent
+    / "occupation_labels.json"
+)
+
+with occupation_path.open("r", encoding="utf-8") as file:
+    occupation_labels = json.load(file)
+
+for feature, labels in occupation_labels.items():
+    category_labels[feature] = {
+        int(code): label
+        for code, label in labels.items()
+    }
 
 def format_category(feature, value):
     labels = category_labels.get(feature, {})
