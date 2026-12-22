@@ -717,3 +717,47 @@ The error cost ratio is an experimental assumption. These results represent deve
 - results/logistic_threshold_results.csv
 - results/logistic_threshold_selection.json
 - results/logistic_threshold_analysis.png
+
+## 24. Logistic Regression Robustness Testing
+
+### Objective
+
+Evaluate the robustness of the selected Logistic Regression model under simulated data quality problems and distribution changes.
+
+### Experimental Setup
+
+- Model: Logistic Regression.
+- Regularization parameter: C = 1.
+- Decision threshold: 0.35.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random state: 42.
+- Missing values: Randomly mask approximately 10% of validation data entries.
+- Numerical noise: Gaussian noise with a standard deviation equal to 10% of the training feature standard deviation.
+- Distribution shift: Increase numerical features by 0.5 training standard deviations.
+- Data perturbations were applied only to validation data copies.
+- Held-out test set: Not used in this experiment.
+
+### Results
+
+| Scenario | Precision | Recall | F1-score | F1 Drop |
+|---|---:|---:|---:|---:|
+| Clean Data | 0.7572 | 0.7810 | 0.7686 | 0.0000 |
+| Missing Values (10%) | 0.7471 | 0.7362 | 0.7409 | 0.0277 |
+| Numerical Noise | 0.7579 | 0.7696 | 0.7633 | 0.0053 |
+| Distribution Shift | 0.7782 | 0.7529 | 0.7648 | 0.0038 |
+
+### Conclusion
+
+The selected Logistic Regression model demonstrated relatively stable performance across the simulated robustness scenarios.
+
+Missing values caused the largest F1-score reduction of 2.77 percentage points. Numerical noise and distribution shift resulted in smaller reductions of 0.53 and 0.38 percentage points, respectively.
+
+These findings support the selection of Logistic Regression for subsequent final evaluation and integration into the decision support application.
+
+However, these experiments represent simulated conditions and do not guarantee equivalent performance under real-world distribution changes or at other educational institutions.
+
+### Generated Outputs
+
+- results/logistic_robustness_fold_results.csv
+- results/logistic_robustness_results.csv
+- results/logistic_robustness_analysis.png
