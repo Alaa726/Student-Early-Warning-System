@@ -1,0 +1,8 @@
+Model,CV_F1
+Logistic Regression,0.7623
+SVM,0.7539
+Random Forest,0.7509
+Decision Tree,0.7244
+KNN,0.6764
+Naive Bayes,0.6738
+Baseline,0.0000

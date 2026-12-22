@@ -1,0 +1,8 @@
+{
+    "model": "Random Forest",
+    "default_threshold": 0.5,
+    "best_f1_threshold": 0.5,
+    "minimum_cost_threshold": 0.5,
+    "false_negative_cost": 2,
+    "false_positive_cost": 1
+}
