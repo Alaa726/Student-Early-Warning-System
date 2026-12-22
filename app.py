@@ -773,7 +773,7 @@ elif page == "Model Performance":
 - Risk scores have not been calibrated.
 - External validation is required before deployment.
 - Fairness across student groups has not been established.
-- Earlier use of the test partition must be verified.
+- The test partition was accessed during earlier development. The evaluation protocol was subsequently corrected, but independent external validation is still required.
 """)
 
 
