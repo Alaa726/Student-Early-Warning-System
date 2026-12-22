@@ -662,3 +662,58 @@ The hyperparameter tuning experiment was successfully reproduced using the same 
 | SVM | C=1, kernel=linear | 0.7539 |
 
 The reproduced F1-scores matched the previously documented results.
+
+writing{variant="document" id="58392"}
+## 23. Logistic Regression Threshold Optimization
+
+### Objective
+
+Optimize the decision threshold of Logistic Regression to improve dropout detection and reduce the assumed classification error costs.
+
+### Experimental Setup
+
+- Model: Logistic Regression.
+- Regularization parameter: C = 1.
+- Validation: Stratified 5-Fold Cross-Validation.
+- Random state: 42.
+- Prediction method: Out-of-fold probability estimates.
+- Threshold range: 0.10 to 0.90.
+- Threshold step: 0.05.
+- False Negative Cost: 2.
+- False Positive Cost: 1.
+- Held-out test set: Not used in this experiment.
+
+### Results
+
+| Metric | Default Threshold | Optimized Threshold |
+|---|---:|---:|
+| Threshold | 0.50 | 0.35 |
+| Accuracy | 0.8587 | 0.8488 |
+| Precision | 0.8301 | 0.7564 |
+| Recall | 0.7045 | 0.7810 |
+| F1-score | 0.7621 | 0.7685 |
+| TN | 2238 | 2116 |
+| FP | 164 | 286 |
+| FN | 336 | 249 |
+| TP | 801 | 888 |
+| Total Cost | 836 | 784 |
+
+### Conclusion
+
+The threshold of 0.35 achieved both the highest F1-score and the minimum classification cost among the evaluated thresholds.
+
+Compared with the default threshold, recall improved by approximately 7.65 percentage points, and false negatives decreased from 336 to 249.
+
+The total assumed classification cost decreased by approximately 6.22%.
+
+Although accuracy and precision decreased, the optimized threshold improved dropout detection, which aligns with the objective of the early warning system.
+
+Therefore, Logistic Regression with C = 1 and a decision threshold of 0.35 was selected for subsequent robustness testing and final evaluation.
+
+The error cost ratio is an experimental assumption. These results represent development-stage cross-validation performance rather than independent test performance. Probability estimates have not been verified through calibration analysis.
+
+### Generated Outputs
+
+- results/logistic_threshold_results.csv
+- results/logistic_threshold_selection.json
+- results/logistic_threshold_analysis.png
