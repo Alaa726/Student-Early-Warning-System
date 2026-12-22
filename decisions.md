@@ -863,3 +863,27 @@ The final model configuration was not modified based on the test results.
 - results/misclassified_cases.csv
 - results/error_analysis_outcomes.png
 - results/error_score_distribution.png
+
+## Application Testing
+
+### Objective
+
+Verify that the Streamlit application correctly integrates the trained Logistic Regression model, validates user inputs, and provides appropriate academic support recommendations.
+
+### Test Results
+
+| Test Case | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Application Launch | Application opens successfully | Application launched | PASS |
+| Dashboard | Display model information and metrics | Displayed correctly | PASS |
+| Empty Inputs | Reject incomplete data | Validation warning displayed | PASS |
+| Elevated Risk | Score above 0.35 | Risk score: 0.984 | PASS |
+| Below-Threshold Risk | Score below 0.35 | Risk score: 0.031 | PASS |
+| Invalid Academic Input | Reject approved units exceeding enrolled units | Error message displayed | PASS |
+| Model Performance | Display evaluation metrics and charts | Pending verification | Pending |
+
+### Conclusion
+
+The completed tests confirm that the application successfully integrates the trained model, validates the tested input conditions, and provides recommendations based on the selected decision threshold of 0.35.
+
+The prediction tests used hypothetical student profiles. Risk scores are uncalibrated model estimates and require human review.
