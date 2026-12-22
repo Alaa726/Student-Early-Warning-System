@@ -817,3 +817,49 @@ The results are specific to the evaluated dataset. Previous use of the test part
 - results/final_roc_curve.png
 - results/final_precision_recall_curve.png
 - artifacts/final_model.joblib
+
+## 26. Error Analysis
+
+### Objective
+
+Analyze the classification errors of the final Logistic Regression model and identify its limitations.
+
+### Results
+
+| Metric | Value |
+|---|---:|
+| Total Test Samples | 885 |
+| Correct Predictions | 760 |
+| Incorrect Predictions | 125 |
+| True Negatives | 533 |
+| False Positives | 68 |
+| False Negatives | 57 |
+| True Positives | 227 |
+| False Negative Rate | 20.07% |
+| False Positive Rate | 11.31% |
+| Overall Error Rate | 14.12% |
+
+### Findings
+
+The model missed 57 actual dropout cases and generated 68 false alerts.
+
+The distribution of misclassified scores showed that some errors occurred near the decision threshold of 0.35, while others occurred considerably farther away.
+
+This indicates that threshold adjustment alone cannot eliminate all classification errors.
+
+### Limitations
+
+- Some students at risk of dropout may remain undetected.
+- False alerts may increase the workload of academic advisors.
+- Predicted dropout scores have not been verified through calibration analysis.
+- The model should support academic advisors rather than replace human judgment.
+- Further feature-level analysis and external validation are required.
+
+The final model configuration was not modified based on the test results.
+
+### Generated Outputs
+
+- results/error_analysis_summary.csv
+- results/misclassified_cases.csv
+- results/error_analysis_outcomes.png
+- results/error_score_distribution.png
